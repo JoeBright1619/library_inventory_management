@@ -18,6 +18,8 @@ def add_book_menu(inventory_service: InventoryService):
     book = Book(title, year, author, pages)
     inventory_service.add_book(book)
     print(f"Book '{title}' added successfully!")
+    
+    pause()
 
 def add_ebook_menu(inventory_service: InventoryService):
     print("\n--- Add EBook ---")
@@ -30,7 +32,8 @@ def add_ebook_menu(inventory_service: InventoryService):
     ebook = EBook(title, year, author, pages, size)
     inventory_service.add_book(ebook)
     print(f"EBook '{title}' added successfully!")
-
+    pause()
+    
 def add_audiobook_menu(inventory_service: InventoryService):
     print("\n--- Add AudioBook ---")
     title = safe_input("Enter title: ")
@@ -42,3 +45,4 @@ def add_audiobook_menu(inventory_service: InventoryService):
     audiobook = AudioBook(title, year, author, pages, duration)
     inventory_service.add_book(audiobook)
     print(f"AudioBook '{title}' added successfully!")
+    pause()
