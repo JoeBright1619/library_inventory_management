@@ -1,7 +1,8 @@
+from library_inventory_management.models.author import Author
 from .book import Book
 
 class AudioBook(Book):
-    def __init__(self, title, year, author, pages, duration_hours):
+    def __init__(self, title, year, author: Author, pages, duration_hours):
         super().__init__(title, year, author, pages)
         self.duration_hours = duration_hours
 
