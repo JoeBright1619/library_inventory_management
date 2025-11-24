@@ -1,14 +1,13 @@
 class ReportService:
 
-    def __init__(self, inventory_service, author_service, loan_service):
+    def __init__(self, inventory_service, loan_service):
         self.inventory_service = inventory_service
-        self.author_service = author_service
         self.loan_service = loan_service
 
     # 1. INVENTORY SUMMARY
     def inventory_summary(self):
         books = self.inventory_service.get_all_books()
-        borrows = self.loan_service.get_all_borrows()
+        borrows = self.loan_service.get_all_borrowed_books()
 
         total_books = len(books)
         total_borrowed = len(borrows)
