@@ -7,7 +7,8 @@ class InventoryService:
     def __init__(self):
         self.file = FileHandler("books.json")
 
-    def add_book(self, book: Book):
+    def add_book(self, title, year, author, pages):
+        book = Book(title, year, author, pages)
         books = self.file.read()
         books.append({
             "title": book.title,
@@ -19,4 +20,12 @@ class InventoryService:
 
     def search_by_title(self, title):
         books = self.file.read()
-        return [b for b in books if title.lower() in b["title"].lower()]
+        matches = [b for b in books if title.lower() in b["title"].lower()]
+
+        if not matches:
+            return [f"Book with title {title} does not exist."]
+
+        return matches
+    
+    def get_all_books(self):
+        return self.file.read()
