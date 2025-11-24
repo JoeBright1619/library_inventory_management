@@ -25,10 +25,6 @@ class InventoryService:
     def search_books_by_title(self, title):
         books = self.book_file.read()
         matches = [b for b in books if title.lower() in b["title"].lower()]
-
-        if not matches:
-            return [f"Book with title {title} does not exist."]
-
         return matches
     
     def get_all_books(self):
