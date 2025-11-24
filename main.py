@@ -1,3 +1,4 @@
+from src.library_inventory_management.services.report_service import ReportService
 from src.library_inventory_management.utils.cli.authors_menu import manage_authors_menu
 from src.library_inventory_management.utils.cli.book_menu import manage_books_menu
 from src.library_inventory_management.utils.cli.borrowers_menu import manage_borrowers_menu
@@ -8,7 +9,9 @@ from src.library_inventory_management.services.inventory_service import Inventor
 from src.library_inventory_management.services.loan_service import LoanService
 
 inventory_service = InventoryService()
-loan_service = LoanService()
+loan_service = LoanService(inventory_service)
+
+report_service = ReportService(inventory_service, loan_service)
 
 def main_menu():
      while True:
@@ -28,13 +31,13 @@ def main_menu():
         elif choice == "2":
             manage_authors_menu(inventory_service)
         elif choice == "3":
-            manage_borrowers_menu(inventory_service)
+            manage_borrowers_menu(loan_service)
         elif choice == "4":
             search_menu(inventory_service)
         elif choice == "5":
             loan_menu(loan_service)
         elif choice == "6":
-            report_menu(inventory_service)
+            report_menu(report_service)
         elif choice == "9":
             print("Exiting...")
             break

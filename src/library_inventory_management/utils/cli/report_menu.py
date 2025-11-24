@@ -1,6 +1,6 @@
 # ===== REPORT MENU =====
 
-def report_menu(inventory_service):
+def report_menu(report_service):
     while True:
         print("\n=== Library Reports ===")
         print("1. Inventory Summary")
@@ -11,17 +11,16 @@ def report_menu(inventory_service):
         choice = input("Choice: ")
 
         if choice == "1":
-            summary = inventory_service.generate_inventory_summary()
+            summary = report_service.inventory_summary()
             print(summary)
 
         elif choice == "2":
-            category = input("Enter category (book/ebook/audiobook): ")
-            items = inventory_service.filter_by_type(category)
+            items = report_service.books_by_category()
             for item in items:
                 print(item)
 
         elif choice == "3":
-            authors = inventory_service.generate_authors_report()
+            authors = report_service.generate_authors_report()
             for line in authors:
                 print(line)
 
