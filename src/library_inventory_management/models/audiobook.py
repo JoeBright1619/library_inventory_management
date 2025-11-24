@@ -3,7 +3,7 @@ from .book import Book
 
 class AudioBook(Book):
     def __init__(self, title, year, author: Author, pages, duration_hours):
-        super().__init__(title, year, author, pages)
+        super().__init__(title, year, author, pages, "audiobook")
         self.duration_hours = duration_hours
 
     def get_details(self):

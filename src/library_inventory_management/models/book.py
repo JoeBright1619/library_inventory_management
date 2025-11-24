@@ -2,10 +2,11 @@ from .library_resource import LibraryResource
 from .author import Author
 
 class Book(LibraryResource):
-    def __init__(self, title, year, author: Author, pages):
+    def __init__(self, title, year, author: Author, pages, type = "Book"):
         super().__init__(title, year)
         self.author = author
         self.pages = pages
+        self.pages
 
     # ---------- Properties ----------
     @property
@@ -27,7 +28,17 @@ class Book(LibraryResource):
         if not isinstance(value, Author):
             raise TypeError("Author must be an Author object")
         self._author = value
+        
+    @property
+    def type(self):
+        return self._type
 
+    @type.setter
+    def type(self, value):
+        if not ("book"|"ebook"|"audiobook"):
+            raise TypeError("Invalid book type")
+        self._type = value
+    
     # ---------- Magic Methods ----------
     def __repr__(self):
         return f"Book(title={self.title!r}, year={self.year}, author={self.author.name!r})"
