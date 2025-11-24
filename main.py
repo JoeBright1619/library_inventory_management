@@ -1,29 +1,45 @@
-from src.library_inventory_management.utils.cli.menus import add_book_menu, add_ebook_menu, add_audiobook_menu
+from src.library_inventory_management.utils.cli.authors_menu import manage_authors_menu
+from src.library_inventory_management.utils.cli.book_menu import manage_books_menu
+from src.library_inventory_management.utils.cli.borrowers_menu import manage_borrowers_menu
+from src.library_inventory_management.utils.cli.loan_menu import loan_menu
+from src.library_inventory_management.utils.cli.report_menu import report_menu
+from src.library_inventory_management.utils.cli.search_menu import search_menu
 from src.library_inventory_management.services.inventory_service import InventoryService
+from src.library_inventory_management.services.loan_service import LoanService
 
 inventory_service = InventoryService()
+loan_service = LoanService()
 
 def main_menu():
-    while True:
+     while True:
         print("\n=== Library Inventory System ===")
-        print("1. Add Book")
-        print("2. Add EBook")
-        print("3. Add AudioBook")
+        print("1. Manage Books")
+        print("2. Manage Authors")
+        print("3. Manage Borrowers")
+        print("4. Search / Filter Library")
+        print("5. Loan / Return Books")
+        print("6. Generate Reports")
         print("9. Exit")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            add_book_menu(inventory_service)
+            manage_books_menu(inventory_service)
         elif choice == "2":
-            add_ebook_menu(inventory_service)
+            manage_authors_menu(inventory_service)
         elif choice == "3":
-            add_audiobook_menu(inventory_service)
+            manage_borrowers_menu(inventory_service)
+        elif choice == "4":
+            search_menu(inventory_service)
+        elif choice == "5":
+            loan_menu(loan_service)
+        elif choice == "6":
+            report_menu(inventory_service)
         elif choice == "9":
             print("Exiting...")
             break
         else:
-            print("Option not implemented yet.")
+            print("Invalid option.")
             
             
             
