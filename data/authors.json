@@ -1,6 +1,46 @@
 [
     {
-        "name": "bright",
-        "bio": "Man of God"
+        "name": "Liam Carter",
+        "bio": "A novelist who blends nature and memory into emotional journeys."
+    },
+    {
+        "name": "Mira Johnson",
+        "bio": "Tech writer fascinated by future societies and human dynamics."
+    },
+    {
+        "name": "Carlos Mendes",
+        "bio": "Brazilian storyteller known for gritty, rain-soaked urban drama."
+    },
+    {
+        "name": "Aisha Kamara",
+        "bio": "West African fantasy author weaving folklore with epic worldbuilding."
+    },
+    {
+        "name": "Noah Kim",
+        "bio": "Engineer turned writer exploring AI and modern ethics."
+    },
+    {
+        "name": "Zara Patel",
+        "bio": "Loves neon cities, rebellious characters, and sharp dialogue."
+    },
+    {
+        "name": "Ethan Brooks",
+        "bio": "Classic literature enthusiast with a poetic writing style."
+    },
+    {
+        "name": "Grace Mbaye",
+        "bio": "Senegalese sci-fi author with a focus on identity and technology."
+    },
+    {
+        "name": "Jean Habimana",
+        "bio": "Rwandan writer capturing everyday life with raw authenticity."
+    },
+    {
+        "name": "Lucia Romano",
+        "bio": "Italian explorer-turned-author passionate about forgotten landscapes."
+    },
+    {
+        "name": "author_1",
+        "bio": ""
     }
 ]

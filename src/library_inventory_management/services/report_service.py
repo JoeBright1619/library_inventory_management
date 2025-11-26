@@ -21,18 +21,12 @@ class ReportService:
 
     # 2. BOOKS BY CATEGORY (EBook, AudioBook, Normal Book)
     def books_by_category(self):
-        books = self.inventory_service.get_all_books()
 
         categories = {
-            "Book": [],
-            "EBook": [],
-            "AudioBook": []
+            "Book": self.inventory_service.book_file.read(),
+            "EBook": self.inventory_service.ebook_file.read(),
+            "AudioBook": self.inventory_service.audio_book_file.read()
         }
-
-        for b in books:
-            ctype = b.get("type", "Book")  # fallback if type missing
-            categories.setdefault(ctype, [])
-            categories[ctype].append(b["title"])
 
         return categories
 

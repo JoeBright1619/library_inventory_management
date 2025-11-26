@@ -1,3 +1,4 @@
+from ...models.author import Author
 from src.library_inventory_management.utils.validators import pause
 def manage_books_menu(inventory_service):
     while True:
@@ -24,17 +25,15 @@ def manage_books_menu(inventory_service):
             pause()
         elif choice == "5":
             title = input("Enter title keyword: ")
-            results = inventory_service.search_by_title(title)
+            results = inventory_service.search_books_by_title(title)
             print("\n--- RESULTS ---")
             for item in results:
                 print(item)
             pause()
         elif choice == "6":
-            book_id = input("Enter book ID to delete: ")
-            if inventory_service.delete_book(book_id):
-                print("Deleted successfully.")
-            else:
-                print("Book not found.")
+            book_title = input("Enter book title to delete: ")
+            book_type = input("Enter book type:\n1. Book\n2. Ebook\n3. Audiobook\n")
+            inventory_service.delete_book(book_title, book_type)
             pause()
         elif choice == "9":
             break
@@ -48,9 +47,21 @@ def manage_books_menu(inventory_service):
 def add_book_menu(inventory_service):
     print("\n=== Add Book ===")
     title = input("Title: ")
-    author = input("Author name: ")
+    author_name = input("Author name: ")
     year = input("Year: ")
     pages = int(input("Pages: "))
+
+     # Check if author already exists in memory
+    existing_author = next(
+        (author for author in inventory_service.author_file.read() if author["name"] == author_name),
+        None
+        )
+    
+    if existing_author:
+        author = Author(existing_author["name"], existing_author.get("bio", ""))
+    else:
+        author = inventory_service.add_author(author_name)
+    # Create the Book object
     inventory_service.add_book(title, year, author, pages)
     print(f"Book {title} added.")
     pause()
@@ -60,17 +71,43 @@ def add_book_menu(inventory_service):
 def add_ebook_menu(inventory_service):
     print("\n=== Add EBook ===")
     title = input("Title: ")
-    author = input("Author: ")
+    year = input("Year: ")
+    author_name = input("Author: ")
+    pages = int(input("Pages: "))
     file_size = input("File size (MB): ")
-    inventory_service.add_ebook(title, author, file_size)
+    # Check if author already exists in memory
+    existing_author = next(
+        (author for author in inventory_service.author_file.read() if author["name"] == author_name),
+        None
+        )
+    
+    if existing_author:
+        author = Author(existing_author["name"], existing_author.get("bio", ""))
+    else:
+        author = inventory_service.add_author(author_name)
+    
+    inventory_service.add_ebook(title, year, author, pages, file_size)
     print(f"EBook {title} added.")
     pause()
 
 def add_audiobook_menu(inventory_service):
     print("\n=== Add AudioBook ===")
     title = input("Title: ")
-    author = input("Author: ")
+    year = input("Year: ")
+    author_name = input("Author: ")
+    pages = int(input("Pages: "))
     duration = input("Duration (minutes): ")
-    inventory_service.add_audiobook(title, author, duration)
+    
+    existing_author = next(
+        (author for author in inventory_service.author_file.read() if author["name"] == author_name),
+        None
+        )
+    
+    if existing_author:
+        author = Author(existing_author["name"], existing_author.get("bio", ""))
+    else:
+        author = inventory_service.add_author(author_name)
+
+    inventory_service.add_audiobook(title, year, author, pages, duration)
     print(f"AudioBook {title} added.")
     pause()

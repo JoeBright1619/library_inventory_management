@@ -1,5 +1,8 @@
 # ===== SEARCH MENU =====
 
+from ...utils.validators import pause
+
+
 def search_menu(inventory_service):
     while True:
         print("\n=== Search / Filter ===")
@@ -12,19 +15,19 @@ def search_menu(inventory_service):
 
         if choice == "1":
             title = input("Title keyword: ")
-            for item in inventory_service.search_by_title(title):
+            for item in inventory_service.search_books_by_title(title):
                 print(item)
 
         elif choice == "2":
             author = input("Author keyword: ")
-            for item in inventory_service.search_by_author(author):
+            for item in inventory_service.search_books_by_author(author):
                 print(item)
 
         elif choice == "3":
             category = input("Enter category (book/ebook/audiobook): ").lower()
-            for item in inventory_service.filter_by_type(category):
+            for item in inventory_service.get_books_by_type(category):
                 print(item)
-
+            pause()
         elif choice == "9":
             break
         else:

@@ -1,4 +1,4 @@
-from library_inventory_management.models.author import Author
+from ..models.author import Author
 from .book import Book
 
 class EBook(Book):

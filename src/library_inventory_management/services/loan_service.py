@@ -16,7 +16,8 @@ class LoanService:
 
     def borrow_book(self, borrower_name, book_title):
         # Find the book in inventory
-        book = self.inventory_service.search_books_by_title(book_title)
+        book = next((book for book in self.inventory_service.book_file.read() 
+             if book["title"].lower() == book_title.lower()), None)
         if not book:
             return f"Book '{book_title}' does not exist."
         
