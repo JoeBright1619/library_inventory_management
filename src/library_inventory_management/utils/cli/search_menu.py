@@ -4,6 +4,7 @@ from ...utils.validators import pause
 
 
 def search_menu(inventory_service):
+    """Expose the various search filters for the catalog."""
     while True:
         print("\n=== Search / Filter ===")
         print("1. By Title")

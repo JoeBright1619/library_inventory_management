@@ -4,6 +4,7 @@ from ...utils.validators import pause
 
 
 def loan_menu(loan_service):
+    """Allow staff to loan out, return, and inspect borrowed titles."""
     while True:
         print("\n=== Loan / Return Books ===")
         print("1. Loan Book")

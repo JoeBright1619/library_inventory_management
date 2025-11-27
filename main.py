@@ -1,3 +1,5 @@
+"""Entrypoint for the interactive library inventory CLI application."""
+
 from src.library_inventory_management.services.report_service import ReportService
 from src.library_inventory_management.utils.cli.authors_menu import manage_authors_menu
 from src.library_inventory_management.utils.cli.book_menu import manage_books_menu
@@ -14,7 +16,8 @@ loan_service = LoanService(inventory_service)
 report_service = ReportService(inventory_service, loan_service)
 
 def main_menu():
-     while True:
+    """Display the main navigation menu and route user selections."""
+    while True:
         print("\n=== Library Inventory System ===")
         print("1. Manage Books")
         print("2. Manage Authors")

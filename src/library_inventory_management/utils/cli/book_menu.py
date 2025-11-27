@@ -1,6 +1,9 @@
 from ...models.author import Author
 from src.library_inventory_management.utils.validators import pause
+
+
 def manage_books_menu(inventory_service):
+    """Hub for all book-related CRUD options."""
     while True:
         print("\n=== Manage Books ===")
         print("1. Add Book")
@@ -45,13 +48,14 @@ def manage_books_menu(inventory_service):
 # ===== BOOK CREATION MENUS =====
 
 def add_book_menu(inventory_service):
+    """Prompt for the fields necessary to create a physical book."""
     print("\n=== Add Book ===")
     title = input("Title: ")
     author_name = input("Author name: ")
     year = input("Year: ")
     pages = int(input("Pages: "))
 
-     # Check if author already exists in memory
+    # Reuse an existing author entry when possible so metadata stays in sync.
     existing_author = next(
         (author for author in inventory_service.author_file.read() if author["name"] == author_name),
         None
@@ -69,13 +73,14 @@ def add_book_menu(inventory_service):
 
 
 def add_ebook_menu(inventory_service):
+    """Collect inputs required for registering an ebook."""
     print("\n=== Add EBook ===")
     title = input("Title: ")
     year = input("Year: ")
     author_name = input("Author: ")
     pages = int(input("Pages: "))
     file_size = input("File size (MB): ")
-    # Check if author already exists in memory
+    # Maintain a single source of truth for authors just like the book flow.
     existing_author = next(
         (author for author in inventory_service.author_file.read() if author["name"] == author_name),
         None
@@ -91,6 +96,7 @@ def add_ebook_menu(inventory_service):
     pause()
 
 def add_audiobook_menu(inventory_service):
+    """Collect inputs required for registering an audiobook."""
     print("\n=== Add AudioBook ===")
     title = input("Title: ")
     year = input("Year: ")

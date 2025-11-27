@@ -4,6 +4,7 @@ from ...utils.validators import pause
 
 
 def report_menu(report_service):
+    """Guide the user through viewing inventory and author summaries."""
     while True:
         print("\n=== Library Reports ===")
         print("1. Inventory Summary")

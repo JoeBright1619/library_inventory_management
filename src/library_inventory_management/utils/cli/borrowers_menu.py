@@ -4,6 +4,7 @@ from ...utils.validators import pause
 
 
 def manage_borrowers_menu(loan_service):
+    """Entry point for browsing and filtering borrower data."""
     while True:
         print("\n=== Manage Borrowers ===")
         print("1. View All Borrowers")

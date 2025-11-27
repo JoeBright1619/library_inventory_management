@@ -4,6 +4,7 @@ from ...utils.validators import pause
 
 
 def manage_authors_menu(inventory_service):
+    """CLI loop for creating, listing, and searching author records."""
     while True:
         print("\n=== Manage Authors ===")
         print("1. Add Author")
