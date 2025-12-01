@@ -7,7 +7,7 @@ class LoanService:
     def __init__(self, inventory_service):
         """Keep a reference to inventory for validation and load existing loans."""
         self.inventory_service = inventory_service
-        self.file = FileHandler("borrows.json")
+        self.file = FileHandler(filename="borrows.json")
         self.borrows = self.load_borrows()
 
     def load_borrows(self):

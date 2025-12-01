@@ -23,7 +23,11 @@ A lightweight, menu-driven CLI for tracking physical books, ebooks, and audioboo
 │       ├── file_handler.py     # JSON read/write helper
 │       ├── input_handler.py    # Safe input wrapper
 │       └── validators.py       # Basic validators and pause helper
-└── tests/                      # Placeholder for future automated tests
+└── tests/                      # Unit tests for models, services, and utilities
+    ├── conftest.py            # Pytest fixtures and configuration
+    ├── test_models.py         # Model class tests
+    ├── test_services.py       # Service layer tests
+    └── test_utils.py          # Utility function tests
 ```
 
 ## Requirements
@@ -64,7 +68,6 @@ All persistent records live in `data/`. Back up or reset by copying/clearing the
 
 ## Screenshots
 
-
 - ![Main menu placeholder](docs/screenshots/main-menu.png)
 
 - ![Inventory flow placeholder](docs/screenshots/inventory-flow.png)
@@ -73,10 +76,40 @@ All persistent records live in `data/`. Back up or reset by copying/clearing the
 
 ## Testing
 
-Automated tests are not yet included. Suggested coverage:
+The project includes comprehensive unit tests covering models, services, and utilities. Tests use `pytest` with mocking to avoid modifying actual data files.
 
-- Service-layer unit tests (`InventoryService`, `LoanService`, `ReportService`)
-- CLI interaction tests using `pytest` with `capsys`
+### Running Tests
+
+```bash
+# Run all tests
+poetry run pytest
+
+# Run with verbose output
+poetry run pytest -v
+
+# Run with coverage report
+poetry run pytest --cov=src/library_inventory_management --cov-report=html
+
+# Run specific test file
+poetry run pytest tests/test_models.py
+
+# Run specific test class or function
+poetry run pytest tests/test_models.py::TestBook
+```
+
+### Test Coverage
+
+The test suite includes:
+
+- **Model Tests** (`tests/test_models.py`): Tests for `Book`, `EBook`, `AudioBook`, `Author`, `Borrow`, and `LibraryResource` classes, including validation, equality, and string representations.
+
+- **Service Tests** (`tests/test_services.py`): Tests for `InventoryService`, `LoanService`, and `ReportService`, covering CRUD operations, search functionality, borrowing workflows, and reporting features.
+
+- **Utility Tests** (`tests/test_utils.py`): Tests for `FileHandler`, validation functions, and input handling utilities.
+
+- **Test Fixtures** (`tests/conftest.py`): Shared fixtures for sample data and mocked services used across test files.
+
+All tests use mocking to isolate units and avoid side effects on the actual `data/` directory.
 
 ## Roadmap Ideas
 

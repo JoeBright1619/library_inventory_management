@@ -15,10 +15,10 @@ class InventoryService:
 
     def __init__(self):
         """Prepare file handlers for each resource type."""
-        self.book_file = FileHandler("books.json")
-        self.ebook_file = FileHandler("ebooks.json")
-        self.audio_book_file = FileHandler("audiobooks.json")
-        self.author_file = FileHandler("authors.json")
+        self.book_file = FileHandler(filename="books.json")
+        self.ebook_file = FileHandler(filename="ebooks.json")
+        self.audio_book_file = FileHandler(filename="audiobooks.json")
+        self.author_file = FileHandler(filename="authors.json")
 
     def add_book(self, title, year, author, pages):
         """Persist a new physical book with its metadata."""

@@ -11,4 +11,4 @@ class AudioBook(Book):
 
     def get_details(self):
         """Extend the base message with audio-specific metadata."""
-        return super().get_details() + f" [AudioBook: {self.duration_hours} hrs]"
+        return super().get_details() + f" [AudioBook: {self.duration_minutes} hrs]"

@@ -4,13 +4,17 @@ from pathlib import Path
 class FileHandler:
     """Utility wrapper for JSON-based storage in the local `data` folder."""
 
-    def __init__(self, filename):
-        """Create the file if it does not yet exist."""
-        self.path = Path("data") / filename
+    def __init__(self, path=None, filename=None):
+        if path is None:
+            self.path = Path("data") / filename
+        else:
+            self.path = Path(path)
+
         self.path.parent.mkdir(exist_ok=True)
 
         if not self.path.exists():
             self.write([])
+
 
     def read(self):
         """Return the parsed JSON contents for the configured file."""
